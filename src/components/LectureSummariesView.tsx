@@ -42,7 +42,7 @@ export const LectureSummariesView: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
-              ملخصات المحاضرات الـ 6 المركزة (من الصفر للاحتراف)
+              ملخصات المحاضرات الـ {LECTURES_DATA.length} المركزة (من الصفر للاحتراف)
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
               كل محاضرة مقسمة إلى كبسولات حفظ سريع وجداول مقارنات وقوانين المسائل مع قراءة صوتية
@@ -51,8 +51,8 @@ export const LectureSummariesView: React.FC = () => {
           <VoiceSpeedSelector />
         </div>
 
-        {/* 6 Lecture Buttons */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-1">
+        {/* 9 Lecture Buttons */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-2 pt-1">
           {LECTURES_DATA.map((lec) => {
             const isActive = lec.id === activeLectureId;
             return (

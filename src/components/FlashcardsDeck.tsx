@@ -229,7 +229,7 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
           >
             المستحقة ({dueCardsCount})
           </button>
-          {[1, 2, 3, 4, 5, 6].map((lec) => (
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((lec) => (
             <button
               key={lec}
               type="button"
@@ -525,7 +525,7 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-emerald-600 dark:text-amber-400 shrink-0" />
-                <span>فهرس جميع شفرات الحفظ (20 شفرة)</span>
+                <span>فهرس جميع شفرات الحفظ ({FLASHCARDS_DATA.length} شفرة)</span>
               </h3>
             </div>
 

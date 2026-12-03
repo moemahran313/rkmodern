@@ -276,7 +276,7 @@ export default function App() {
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900'
               }`}
             >
-              الـ 6 محاضرات
+              الـ 9 محاضرات
             </button>
             <button
               type="button"

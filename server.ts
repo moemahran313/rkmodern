@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import http from 'http';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
@@ -7,16 +8,6 @@ import { GoogleGenAI } from '@google/genai';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: {
-    apiVersion: 'v1beta',
-    headers: {
-      'User-Agent': 'aistudio-build',
-    },
-  },
-});
 
 // Server-side in-memory audio cache to avoid redundant API calls & preserve quota
 const serverAudioCache = new Map<
@@ -69,7 +60,14 @@ async function synthesizeServerFallbackMp3(text: string): Promise<string> {
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
+  const httpServer = http.createServer(app);
+
+  // Bind port 3000 immediately so the platform health check succeeds without waiting on Vite cold boot
+  httpServer.listen(PORT, '0.0.0.0', () => {
+    console.log(`Local: http://localhost:${PORT}/`);
+    console.log(`Server running on http://0.0.0.0:${PORT}`);
+  });
 
   app.use(express.json({ limit: '2mb' }));
 
@@ -99,6 +97,16 @@ async function startServer() {
 
     if (apiKey && apiKey !== 'MY_GEMINI_API_KEY' && now >= geminiQuotaCooldownUntil) {
       try {
+        const ai = new GoogleGenAI({
+          apiKey,
+          httpOptions: {
+            apiVersion: 'v1beta',
+            headers: {
+              'User-Agent': 'aistudio-build',
+            },
+          },
+        });
+
         const voiceName = voiceGender === 'female' ? 'Kore' : 'Charon';
         const stylePrompt =
           voiceGender === 'female'
@@ -149,7 +157,6 @@ async function startServer() {
       } catch (err: unknown) {
         const errMsg = err instanceof Error ? err.message : String(err);
         if (errMsg.includes('429') || errMsg.includes('RESOURCE_EXHAUSTED')) {
-          // Respect rate limit / daily quota cooldown silently without throwing server error logs
           const isDailyQuota = errMsg.includes('PerDay');
           geminiQuotaCooldownUntil = Date.now() + (isDailyQuota ? 30 * 60 * 1000 : 60 * 1000);
         }
@@ -169,10 +176,8 @@ async function startServer() {
     }
   });
 
-  const httpServer = (await import('http')).createServer(app);
-
   if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({
+    const vitePromise = createViteServer({
       server: {
         middlewareMode: true,
         hmr: {
@@ -182,7 +187,15 @@ async function startServer() {
       },
       appType: 'spa',
     });
-    app.use(vite.middlewares);
+
+    app.use(async (req, res, next) => {
+      try {
+        const vite = await vitePromise;
+        vite.middlewares(req, res, next);
+      } catch (err) {
+        next(err);
+      }
+    });
   } else {
     const distPath = path.join(__dirname, 'dist');
     app.use(express.static(distPath));
@@ -190,10 +203,6 @@ async function startServer() {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
-
-  httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server running on http://0.0.0.0:${PORT}`);
-  });
 }
 
 startServer();

@@ -157,7 +157,7 @@ export const PracticeQuizView: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            {(['all', 1, 2, 3, 4, 5, 6] as const).map((lec) => (
+            {(['all', 1, 2, 3, 4, 5, 6, 7, 8, 9] as const).map((lec) => (
               <button
                 key={lec}
                 type="button"
