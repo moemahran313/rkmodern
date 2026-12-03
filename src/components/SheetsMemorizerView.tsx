@@ -124,7 +124,7 @@ export const SheetsMemorizerView: React.FC<SheetsMemorizerViewProps> = ({
                   : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              شيت الفصل الأول (16 س)
+              الشيت الأول (16 س)
             </button>
             <button
               type="button"
@@ -135,51 +135,29 @@ export const SheetsMemorizerView: React.FC<SheetsMemorizerViewProps> = ({
                   : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              شيت الفصل الثاني (14 س)
+              الشيت الثاني (14 س)
             </button>
             <button
               type="button"
-              onClick={() => setSelectedSheet('أسئلة المحاضرة السادسة')}
+              onClick={() => setSelectedSheet('الشيت الثالث (محاضرة 6 و 7)')}
               className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                selectedSheet === 'أسئلة المحاضرة السادسة'
+                selectedSheet === 'الشيت الثالث (محاضرة 6 و 7)'
                   ? 'bg-emerald-600 dark:bg-amber-500 text-white dark:text-slate-950'
                   : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              المحاضرة 6 (4 س)
+              الشيت الثالث (16 س)
             </button>
             <button
               type="button"
-              onClick={() => setSelectedSheet('أسئلة المحاضرة السابعة (العقود)')}
+              onClick={() => setSelectedSheet('الشيت الرابع (محاضرة 8 و 9)')}
               className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                selectedSheet === 'أسئلة المحاضرة السابعة (العقود)'
+                selectedSheet === 'الشيت الرابع (محاضرة 8 و 9)'
                   ? 'bg-emerald-600 dark:bg-amber-500 text-white dark:text-slate-950'
                   : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              المحاضرة 7: العقود (8 س)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedSheet('أسئلة المحاضرة الثامنة (التأمين)')}
-              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                selectedSheet === 'أسئلة المحاضرة الثامنة (التأمين)'
-                  ? 'bg-emerald-600 dark:bg-amber-500 text-white dark:text-slate-950'
-                  : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              المحاضرة 8: التأمين (6 س)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedSheet('أسئلة المحاضرة التاسعة (AI)')}
-              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                selectedSheet === 'أسئلة المحاضرة التاسعة (AI)'
-                  ? 'bg-emerald-600 dark:bg-amber-500 text-white dark:text-slate-950'
-                  : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              المحاضرة 9: AI (4 س)
+              الشيت الرابع (17 س)
             </button>
           </div>
 
